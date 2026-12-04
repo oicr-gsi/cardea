@@ -16,8 +16,6 @@ import java.util.stream.Stream;
 public class SampleImpl implements Sample {
 
   private final Set<Long> assayIds;
-  private final BigDecimal concentration;
-  private final String concentrationUnits;
   private final LocalDate createdDate;
   private final LocalDate dataReviewDate;
   private final Boolean dataReviewPassed;
@@ -27,7 +25,6 @@ public class SampleImpl implements Sample {
   private final String id;
   private final LocalDate latestActivityDate;
   private final String libraryDesignCode;
-  private final Integer librarySize;
   private final String name;
   private final String nucleicAcidType;
   private final BigDecimal collapsedCoverage;
@@ -47,9 +44,7 @@ public class SampleImpl implements Sample {
   private final String tissueMaterial;
   private final String tissueOrigin;
   private final String tissueType;
-  private final BigDecimal volume;
   private final LocalDate transferDate;
-  private final BigDecimal dv200;
   private final List<SampleMetric> metrics;
   private final Boolean analysisSkipped;
 
@@ -70,13 +65,9 @@ public class SampleImpl implements Sample {
     this.groupId = builder.groupId;
     this.project = requireNonNull(builder.project);
     this.nucleicAcidType = builder.nucleicAcidType;
-    this.librarySize = builder.librarySize;
     this.libraryDesignCode = builder.libraryDesignCode;
     this.targetedSequencing = builder.targetedSequencing;
     this.createdDate = requireNonNull(builder.createdDate);
-    this.volume = builder.volume;
-    this.concentration = builder.concentration;
-    this.concentrationUnits = builder.concentrationUnits;
     this.run = builder.run;
     this.donor = requireNonNull(builder.donor);
     this.collapsedCoverage = builder.collapsedCoverage;
@@ -99,7 +90,6 @@ public class SampleImpl implements Sample {
               .orElseThrow();
     }
     this.transferDate = builder.transferDate;
-    this.dv200 = builder.dv200;
     this.metrics = Collections.unmodifiableList(builder.metrics);
     if (builder.run != null) {
       this.analysisSkipped = Objects.requireNonNull(builder.analysisSkipped);
@@ -122,16 +112,6 @@ public class SampleImpl implements Sample {
   @Override
   public Set<Long> getAssayIds() {
     return assayIds;
-  }
-
-  @Override
-  public BigDecimal getConcentration() {
-    return concentration;
-  }
-
-  @Override
-  public String getConcentrationUnits() {
-    return concentrationUnits;
   }
 
   @Override
@@ -177,11 +157,6 @@ public class SampleImpl implements Sample {
   @Override
   public String getLibraryDesignCode() {
     return libraryDesignCode;
-  }
-
-  @Override
-  public Integer getLibrarySize() {
-    return librarySize;
   }
 
   @Override
@@ -280,18 +255,8 @@ public class SampleImpl implements Sample {
   }
 
   @Override
-  public BigDecimal getVolume() {
-    return volume;
-  }
-
-  @Override
   public LocalDate getTransferDate() {
     return transferDate;
-  }
-
-  @Override
-  public BigDecimal getDv200() {
-    return dv200;
   }
 
   @Override
@@ -313,8 +278,6 @@ public class SampleImpl implements Sample {
   @tools.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
   public static class Builder {
 
-    private BigDecimal concentration;
-    private String concentrationUnits;
     private LocalDate createdDate;
     private LocalDate dataReviewDate;
     private Boolean dataReviewPassed;
@@ -323,7 +286,6 @@ public class SampleImpl implements Sample {
     private String groupId;
     private String id;
     private String libraryDesignCode;
-    private Integer librarySize;
     private String name;
     private String nucleicAcidType;
     private BigDecimal collapsedCoverage;
@@ -344,25 +306,13 @@ public class SampleImpl implements Sample {
     private String tissueMaterial;
     private String tissueOrigin;
     private String tissueType;
-    private BigDecimal volume;
     private LocalDate latestActivityDate;
     private LocalDate transferDate;
-    private BigDecimal dv200;
     private List<SampleMetric> metrics;
     private Boolean analysisSkipped;
 
     public Sample build() {
       return new SampleImpl(this);
-    }
-
-    public Builder concentration(BigDecimal concentration) {
-      this.concentration = concentration;
-      return this;
-    }
-
-    public Builder concentrationUnits(String concentrationUnits) {
-      this.concentrationUnits = concentrationUnits;
-      return this;
     }
 
     public Builder createdDate(LocalDate createdDate) {
@@ -402,11 +352,6 @@ public class SampleImpl implements Sample {
 
     public Builder libraryDesignCode(String libraryDesignCode) {
       this.libraryDesignCode = libraryDesignCode;
-      return this;
-    }
-
-    public Builder librarySize(Integer librarySize) {
-      this.librarySize = librarySize;
       return this;
     }
 
@@ -517,11 +462,6 @@ public class SampleImpl implements Sample {
       return this;
     }
 
-    public Builder volume(BigDecimal volume) {
-      this.volume = volume;
-      return this;
-    }
-
     public Builder latestActivityDate(LocalDate latestActivityDate) {
       this.latestActivityDate = latestActivityDate;
       return this;
@@ -529,11 +469,6 @@ public class SampleImpl implements Sample {
 
     public Builder transferDate(LocalDate transferDate) {
       this.transferDate = transferDate;
-      return this;
-    }
-
-    public Builder dv200(BigDecimal dv200) {
-      this.dv200 = dv200;
       return this;
     }
 
