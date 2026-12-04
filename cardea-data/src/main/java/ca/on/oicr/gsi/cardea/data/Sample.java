@@ -11,10 +11,6 @@ public interface Sample {
 
   Set<Long> getAssayIds();
 
-  BigDecimal getConcentration();
-
-  String getConcentrationUnits();
-
   LocalDate getCreatedDate();
 
   LocalDate getDataReviewDate();
@@ -32,8 +28,6 @@ public interface Sample {
   LocalDate getLatestActivityDate();
 
   String getLibraryDesignCode();
-
-  Integer getLibrarySize();
 
   String getName();
 
@@ -73,11 +67,7 @@ public interface Sample {
 
   String getTissueType();
 
-  BigDecimal getVolume();
-
   LocalDate getTransferDate();
-
-  BigDecimal getDv200();
 
   List<SampleMetric> getMetrics();
 

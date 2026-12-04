@@ -362,8 +362,6 @@ public abstract class JacksonTest {
 
   private static void assertSampleEqual(Sample one, Sample two) {
     assertEquals(one.getAssayIds(), two.getAssayIds());
-    assertEquals(one.getConcentration(), two.getConcentration());
-    assertEquals(one.getConcentrationUnits(), two.getConcentrationUnits());
     assertEquals(one.getCreatedDate(), two.getCreatedDate());
     assertEquals(one.getDataReviewDate(), two.getDataReviewDate());
     assertEquals(one.getDataReviewPassed(), two.getDataReviewPassed());
@@ -373,7 +371,6 @@ public abstract class JacksonTest {
     assertEquals(one.getId(), two.getId());
     assertEquals(one.getLatestActivityDate(), two.getLatestActivityDate());
     assertEquals(one.getLibraryDesignCode(), two.getLibraryDesignCode());
-    assertEquals(one.getLibrarySize(), two.getLibrarySize());
     assertEquals(one.getName(), two.getName());
     assertEquals(one.getNucleicAcidType(), two.getNucleicAcidType());
     assertEquals(one.getProject(), two.getProject());
@@ -392,9 +389,7 @@ public abstract class JacksonTest {
     assertEquals(one.getTissueMaterial(), two.getTissueMaterial());
     assertEquals(one.getTissueOrigin(), two.getTissueOrigin());
     assertEquals(one.getTissueType(), two.getTissueType());
-    assertEquals(one.getVolume(), two.getVolume());
     assertEquals(one.getTransferDate(), two.getTransferDate());
-    assertEquals(one.getDv200(), two.getDv200());
     assertMetricsEqual(one.getMetrics(), two.getMetrics());
   }
 
@@ -731,8 +726,6 @@ public abstract class JacksonTest {
   private static Sample makeSample(String name) {
     return new SampleImpl.Builder()
         .assayIds(Collections.singleton(77L))
-        .concentration(new BigDecimal("12.34"))
-        .concentrationUnits("ng/uL")
         .createdDate(LocalDate.of(2024, 1, 5))
         .dataReviewDate(LocalDate.of(2024, 1, 8))
         .dataReviewPassed(true)
@@ -741,7 +734,6 @@ public abstract class JacksonTest {
         .groupId("Group")
         .id("SAM2")
         .libraryDesignCode("WG")
-        .librarySize(111)
         .name(name)
         .nucleicAcidType("DNA")
         .project("PROJ")
@@ -759,9 +751,7 @@ public abstract class JacksonTest {
         .tissueMaterial("FFPE")
         .tissueOrigin("Lv")
         .tissueType("P")
-        .volume(new BigDecimal("5.55"))
         .transferDate(LocalDate.of(2024, 06, 11))
-        .dv200(new BigDecimal("999.99"))
         .metrics(makeSampleMetrics())
         .analysisSkipped(false)
         .build();
